@@ -1,0 +1,23 @@
+services:
+  mentor-qb:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3001:80"
+    environment:
+      - NODE_ENV=production
+      - PORT=80
+      - JWT_SECRET=${JWT_SECRET:-mentor-qb-secret-change-in-production}
+      - DB_PATH=/app/server/data/mentor.db
+    volumes:
+      - mentor-data:/app/server/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://localhost:80/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  mentor-data:

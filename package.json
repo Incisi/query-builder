@@ -1,0 +1,20 @@
+{
+  "name": "mentor-query-builder",
+  "version": "2.0.0",
+  "private": true,
+  "description": "MENTOR Query Builder - Multi-database SQL visual builder with auth and admin panel",
+  "scripts": {
+    "server:install": "cd server && npm install",
+    "client:install": "cd client && npm install",
+    "install:all": "npm run server:install && npm run client:install",
+    "server:dev": "cd server && npm run dev",
+    "client:dev": "cd client && npm run dev",
+    "dev": "concurrently \"npm run server:dev\" \"npm run client:dev\"",
+    "client:build": "cd client && npm run build",
+    "start": "cd server && npm start",
+    "build": "npm run client:build"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
